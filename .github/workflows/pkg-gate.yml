@@ -15,11 +15,8 @@
 #     combination had been rotting unseen. The nova repository's flagship build
 #     broke on exactly that.
 #
-# WHY IT BUILDS THE COMPILER. A package repository holds no compiler, and
-# `nova test` needs one plus the runtime C tree. There is no published binary to
-# download yet, so the honest option is to build it from nova's main branch. The
-# cache makes that cheap after the first run. When a release binary exists, this
-# job replaces the build with a download and keeps everything else.
+# Build the compiler, runtime, and standard library from the same Oracle tag.
+# Cargo uses the lockfile from that checkout.
 #
 # THE OVERRIDE IS THE POINT. nova.override.toml is gitignored and never reaches
 # CI, so resolution here goes through the lock and the manifests -- which is
@@ -49,6 +46,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nv-lang/nova
+          ref: refs/tags/oracle-v0.1.20
           submodules: recursive
           fetch-depth: 0
           path: nova
@@ -74,7 +72,7 @@ jobs:
 
       - name: Build nova
         working-directory: nova/nova-cli
-        run: cargo build --release
+        run: cargo build --release --locked
 
       # Every guard this repository ships, not a list to keep in step with:
       # a guard added tomorrow is run tomorrow, without editing this file.

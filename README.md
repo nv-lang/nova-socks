@@ -117,6 +117,14 @@ nova-socks/
     └── socks5_test.nv        peer tests — byte fixtures, same-module
 ```
 
+## Upgrading from 0.1.3 to 0.2.0
+
+Use Oracle `oracle-v0.1.20` with the standard library and C runtime from
+the same checkout. Update your `socks` dependency to allow version `0.2.0`.
+If your own sources use `#stable(since = "...")`, change it to
+`#stable(since: "...")` as required by D524. The SOCKS5 API and protocol
+behaviour are unchanged.
+
 ## Building standalone
 
 Requires the Nova toolchain (`nova` CLI + clang). No native dependencies at
